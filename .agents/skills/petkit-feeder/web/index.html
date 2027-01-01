@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="app-token" content="__APP_TOKEN__">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f3ea">
+  <title>小佩喂食机 · 定时喂养助手</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="小佩喂食机首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img">
+          <path d="M11 23c1.5-7.6 6.6-11.4 13-11.4S35.5 15.4 37 23" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M7.5 25.5h33c1.7 0 3 1.5 2.7 3.2l-1.6 8.1c-.9 4.5-4.8 7.2-9.3 7.2H15.7c-4.5 0-8.4-2.7-9.3-7.2l-1.6-8.1c-.3-1.7 1-3.2 2.7-3.2Z" fill="currentColor"/>
+          <circle cx="18" cy="30" r="1.7" fill="#fff8ed"/>
+          <circle cx="24" cy="32" r="1.7" fill="#fff8ed"/>
+          <circle cx="30" cy="30" r="1.7" fill="#fff8ed"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-kicker">PETKIT D4</span>
+        <strong>小佩喂食机</strong>
+      </span>
+    </a>
+    <div id="session-box" class="session-box" hidden>
+      <span class="session-dot" aria-hidden="true"></span>
+      <span id="session-label" class="session-label"></span>
+      <button id="refresh-btn" class="text-btn" type="button">刷新</button>
+      <button id="logout-btn" class="text-btn muted-btn" type="button">退出</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="login-view" class="login-layout" aria-labelledby="login-heading">
+      <div class="login-intro">
+        <span class="pilot-pill"><span class="pulse-dot"></span> 本地运行 · 新手友好</span>
+        <h1 id="login-heading">把喂食时间安排好，<br><em>剩下的交给它。</em></h1>
+        <p class="lead">连接你的小佩 D4 喂食机，用鼠标设置每一餐的时间和份数。到点自动出粮，临时想加餐，也能一键立即出粮。</p>
+
+        <ol class="steps" aria-label="使用步骤">
+          <li>
+            <span class="step-number">1</span>
+            <span><strong>登录小佩账号</strong><small>和登录官方 App 一样，用同一个账号</small></span>
+          </li>
+          <li>
+            <span class="step-number">2</span>
+            <span><strong>选时间、选份数</strong><small>每天、工作日或单独某一天都可以</small></span>
+          </li>
+          <li>
+            <span class="step-number">3</span>
+            <span><strong>保存，到点自动出粮</strong><small>保存后会自动重新读取，确认已经生效</small></span>
+          </li>
+        </ol>
+
+        <div class="privacy-card">
+          <span class="privacy-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5.4c0 4.5 2.8 7.9 7 9.6 4.2-1.7 7-5.1 7-9.6V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2.1 2.1L15.3 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <p><strong>账号密码只用于登录小佩官方接口。</strong>本工具不保存密码，登录状态也只留在你的电脑上，不会上传到其他地方。</p>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <p class="kicker">开始使用</p>
+        <h2>登录小佩账号</h2>
+        <p class="card-desc">登录一次即可，之后会自动记住登录状态。</p>
+        <div id="login-alert" class="alert error" role="alert" hidden></div>
+        <form id="login-form" novalidate autocomplete="on">
+          <label class="field" for="username-input">
+            <span>小佩账号</span>
+            <input id="username-input" name="username" type="text" inputmode="email" autocomplete="username" placeholder="手机号或邮箱" spellcheck="false" required>
+          </label>
+          <label class="field" for="password-input">
+            <span>密码</span>
+            <input id="password-input" name="password" type="password" autocomplete="current-password" placeholder="输入小佩账号密码" required>
+          </label>
+          <button id="login-btn" class="btn primary wide" type="submit">
+            <span class="btn-label">登录并连接喂食机</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+        <p class="login-footnote">还没有账号？请先在小佩官方 App 中注册。登录过程由 HTTPS 直接连接小佩服务器。</p>
+      </div>
+    </section>
+
+    <section id="app-view" class="app-layout" hidden>
+      <div id="global-alert" class="alert error" role="alert" hidden></div>
+
+      <div class="device-strip">
+        <div class="device-picker">
+          <span class="device-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 9.5h14l-1.5 9h-11L5 9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9.5c.6-3 2-4.5 4-4.5s3.4 1.5 4 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <label for="device-select">当前喂食机</label>
+          <select id="device-select" class="device-select" aria-label="选择喂食机"></select>
+        </div>
+        <div id="device-meta" class="device-meta"></div>
+      </div>
+
+      <div class="top-grid">
+        <article class="card plan-card" aria-labelledby="plan-heading">
+          <div class="card-head">
+            <div>
+              <p class="kicker">每周安排</p>
+              <h2 id="plan-heading">定时出粮计划</h2>
+            </div>
+            <span id="plan-badge" class="badge badge-muted">读取中</span>
+          </div>
+          <p id="plan-summary" class="plan-summary">正在读取云端计划…</p>
+          <div id="paused-alert" class="alert warning" role="status" hidden></div>
+          <div id="days-grid" class="days-grid" aria-live="polite"></div>
+          <div class="plan-foot">
+            <span class="plan-foot-dot" aria-hidden="true"></span>
+            计划保存在小佩云端，保存后会自动重新读取确认
+          </div>
+        </article>
+
+        <aside class="card now-card" aria-labelledby="now-heading">
+          <div class="now-visual" aria-hidden="true">
+            <span class="now-glow"></span>
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="47" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.13)"/>
+              <path d="M31 59c2-15 13-23 29-23s27 8 29 23" fill="none" stroke="#f6e8d3" stroke-width="5" stroke-linecap="round"/>
+              <path d="M24 64h72c3 0 5 3 4.5 6l-3 15c-2 9-10 15-19 15H41.5c-9 0-17-6-19-15l-3-15c-.5-3 1.5-6 4.5-6Z" fill="#fff5e4"/>
+              <circle cx="46" cy="75" r="4" fill="#e6b785"/>
+              <circle cx="60" cy="80" r="4" fill="#e6b785"/>
+              <circle cx="74" cy="75" r="4" fill="#e6b785"/>
+              <path d="M51 24c0-5 4-8 8-8M72 27c1-4 5-6 9-5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="kicker on-dark">临时加餐</p>
+          <h2 id="now-heading">立即出粮</h2>
+          <p class="now-desc">马上出一次粮，不会改动定时计划。</p>
+          <label class="field-label on-dark" for="now-portions">这次出多少</label>
+          <select id="now-portions" class="select-dark"></select>
+          <button id="now-feed-btn" class="btn accent wide" type="button">现在出粮</button>
+          <div id="now-result" class="inline-result" role="status" hidden></div>
+        </aside>
+      </div>
+
+      <article class="card editor-card" aria-labelledby="editor-heading">
+        <div class="card-head editor-head">
+          <div>
+            <p class="kicker">自己动手改</p>
+            <h2 id="editor-heading">编辑定时计划</h2>
+          </div>
+          <span class="soft-note">保存会替换所选日期的全部餐次</span>
+        </div>
+
+        <div class="editor-scope">
+          <label for="scope-select">应用到哪些天</label>
+          <div class="select-wrap">
+            <select id="scope-select">
+              <option value="daily">每天（周日到周六）</option>
+              <option value="workdays">工作日（周一到周五）</option>
+              <option value="weekends">周末（周日和周六）</option>
+              <option value="sun">仅周日</option>
+              <option value="mon">仅周一</option>
+              <option value="tue">仅周二</option>
+              <option value="wed">仅周三</option>
+              <option value="thu">仅周四</option>
+              <option value="fri">仅周五</option>
+              <option value="sat">仅周六</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="meal-table">
+          <div class="meal-table-head" aria-hidden="true">
+            <span>出粮时间</span>
+            <span>出粮份数</span>
+            <span></span>
+          </div>
+          <div id="meal-rows" class="meal-rows"></div>
+          <button id="add-meal-btn" class="btn dashed add-meal-btn" type="button">
+            <span aria-hidden="true">＋</span> 添加一餐
+          </button>
+        </div>
+
+        <div id="editor-hint" class="field-help"></div>
+        <div id="editor-error" class="alert error" role="alert" hidden></div>
+        <div class="editor-actions">
+          <button id="clear-days-btn" class="btn ghost danger" type="button">清空所选日期</button>
+          <span class="actions-spacer"></span>
+          <button id="save-plan-btn" class="btn primary" type="button">保存定时计划</button>
+        </div>
+      </article>
+
+      <section class="quick-help" aria-label="使用提示">
+        <div class="help-item">
+          <span class="help-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.7V12l2.8 1.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span><strong>到点自动出粮</strong><small>每餐的份数按设备每份克数自动换算。</small></span>
+        </div>
+        <div class="help-item">
+          <span class="help-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </span>
+          <span><strong>改时间不用重来</strong><small>在下面改完餐次，点一次保存即可。</small></span>
+        </div>
+        <div class="help-item">
+          <span class="help-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 4.5c3.2 2.4 6.2 5.1 6.2 8.6a6.2 6.2 0 0 1-12.4 0c0-3.5 3-6.2 6.2-8.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
+          <span><strong>立即出粮是独立的</strong><small>临时加餐不会改动你的定时计划。</small></span>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>非官方开源工具，与小佩官方无关</span>
+    <span class="footer-dot" aria-hidden="true">·</span>
+    <span>数据只留在本机</span>
+  </footer>
+
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-body">
+      <div id="confirm-icon" class="dialog-icon" aria-hidden="true">🍽️</div>
+      <p id="confirm-kicker" class="kicker">请确认</p>
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-message" class="dialog-message"></p>
+      <div class="dialog-actions">
+        <button id="confirm-cancel" class="btn ghost" type="button">取消</button>
+        <button id="confirm-ok" class="btn accent" type="button">确认</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

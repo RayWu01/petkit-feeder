@@ -1,0 +1,19 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Real Charles captures contain account tokens, phone numbers and device secrets.
+# NEVER commit them to an open-source repository.
+api.petkit.cn/
+*.chls
+*.chlsj
+
+# Local state (normally stored under ~/.petkit-feeder, ignored here as a safeguard).
+.petkit-feeder/
+
+.pytest_cache/
+dist/
+build/
