@@ -1,5 +1,5 @@
 #!/bin/bash
-# macOS: double-click this file to open the local PetKit feeder panel.
+# macOS: double-click this file to open the local P*KIT D4 feeder panel.
 cd "$(dirname "$0")" || exit 1
 
 if ! command -v python3 >/dev/null 2>&1; then

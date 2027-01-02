@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline end-to-end tests for the PetKit D4 skill.
+"""Offline end-to-end tests for the P*KIT D4 skill.
 
 The mock server implements the same form/query contracts as the real API, so
 the tests exercise the CLI as a subprocess without touching a real feeder.
@@ -723,7 +723,7 @@ class PetkitFeederTests(unittest.TestCase):
 
     def test_ios_session_keeps_its_bound_client_header(self) -> None:
         # A token captured from the iOS app must be used with its own X-Client;
-        # PetKit otherwise reports code 5 ("session timed out") even when fresh.
+        # P*KIT otherwise reports code 5 ("session timed out") even when fresh.
         ios_client = "ios(27.2.1;iPhone14,2)"
         self.fake.token = "legacy-ios-session-secret"
         self.fake.client = ios_client

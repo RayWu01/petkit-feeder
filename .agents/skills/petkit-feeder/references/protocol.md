@@ -1,4 +1,4 @@
-# 小佩 D4 协议与实现依据
+# P*KIT D4 协议与实现依据
 
 核对日期：2027-01-01（Asia/Shanghai）。目标是工作区抓包对应的中国区 D4 喂食机（`https://api.petkit.cn/6/`）。
 
@@ -32,7 +32,7 @@
 4. `d4/feed` 返回 `result.feedDailyList` 的 7 天数据，抓取时七天 `items` 均为空。
 5. 将本地过期时间设到过去后，`user/refreshsession` 请求成功，之后 `group/family/list` 仍能正常返回。
 
-由此确认：**小佩会话与创建它的 `X-Client` 指纹绑定**。skill 必须保存登录响应里的 `session.xclient`，并在该会话的普通请求和刷新请求中原样复用；不能固定发送 Android 指纹。抓包里设备当前的定时计划的确是空的。
+由此确认：**P*KIT 会话与创建它的 `X-Client` 指纹绑定**。skill 必须保存登录响应里的 `session.xclient`，并在该会话的普通请求和刷新请求中原样复用；不能固定发送 Android 指纹。抓包里设备当前的定时计划的确是空的。
 
 **未在真实设备上验证的写入**：`d4/saveFeed` 的请求体和 `d4/saveDailyFeed` 的请求体未向真实服务器发送。前者来自下列公开客户端和其单元测试，后者与抓包响应结构吻合；两者都由本地模拟服务测试。第一次真正修改前，建议先调用 `plan show` 确认读取正常；写入后脚本会自动重新读取核对。
 
@@ -78,7 +78,7 @@ oldVersion=13.2.1
 client=<Android 客户端信息字典的 Python str 表示>
 encrypt=1
 region=cn
-username=<小佩账号>
+username=<P*KIT 账号>
 password=<密码的 32 位小写 MD5>
 ```
 
@@ -250,7 +250,7 @@ amount=<份数 × factor>
 
 ## 5. 公开源码来源
 
-以下为独立社区项目，不是小佩官方文档；协议可能变化。核对时 `main` 的最新提交为 `c14adf83cbf54e74062cf5d3ff9a4c5e6bcf6dfb`（2026-12-22，版本 1.31.3，MIT）：
+以下为独立社区项目，不是 P*KIT 官方文档；协议可能变化。核对时 `main` 的最新提交为 `c14adf83cbf54e74062cf5d3ff9a4c5e6bcf6dfb`（2026-12-22，版本 1.31.3，MIT）：
 
 - 客户端、登录、会话刷新、请求头：<https://github.com/Jezza34000/py-petkit-api/blob/main/pypetkitapi/client.py>
 - 接口与常量：<https://github.com/Jezza34000/py-petkit-api/blob/main/pypetkitapi/const.py>

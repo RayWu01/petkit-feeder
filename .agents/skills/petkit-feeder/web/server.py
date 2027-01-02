@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local-only web panel for the PetKit D4 feeder skill.
+"""Local-only web panel for the P*KIT D4 feeder skill.
 
 No third-party dependencies. The server binds to loopback by default, serves
 static assets from this directory, and uses the already-tested CLI module as
@@ -135,7 +135,7 @@ def _auth_required_payload(exc: Any) -> dict[str, Any]:
     }
     payload.update(exc.details)
     if exc.code == "auth_required":
-        payload["message"] = "登录已过期或尚未登录，请输入小佩账号和密码重新登录。"
+        payload["message"] = "登录已过期或尚未登录，请输入 P*KIT 账号和密码重新登录。"
     return payload
 
 
@@ -348,7 +348,7 @@ class FeederHandler(BaseHTTPRequestHandler):
         username = str(data.get("username") or "").strip()
         password = str(data.get("password") or "")
         if not username or not password:
-            raise core.UsageError("请输入小佩账号和密码。")
+            raise core.UsageError("请输入 P*KIT 账号和密码。")
         store = core.StateStore()
         try:
             existing = store.load()
@@ -381,7 +381,7 @@ class FeederHandler(BaseHTTPRequestHandler):
         store.save(state)
         return {
             "ok": True,
-            "message": "已退出本机登录。小佩账号密码没有被保存。",
+            "message": "已退出本机登录。P*KIT 账号密码没有被保存。",
         }
 
     @staticmethod
@@ -459,7 +459,7 @@ def _bind_first_available(host: str, start_port: int, attempts: int = 20) -> Fee
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="小佩 D4 喂食机本地网页面板")
+    parser = argparse.ArgumentParser(description="P*KIT D4 喂食机本地网页面板")
     parser.add_argument("--host", default="127.0.0.1", help="只允许本机回环地址")
     parser.add_argument("--port", type=int, default=8765, help="起始端口，默认 8765")
     parser.add_argument("--no-open", action="store_true", help="不自动打开浏览器")
@@ -472,7 +472,7 @@ def main(argv: list[str] | None = None) -> int:
     display_host = f"[{args.host}]" if ":" in args.host else args.host
     url = f"http://{display_host}:{server.server_port}/"
     print("")
-    print("  小佩喂食机面板已启动")
+    print("  P*KIT D4 喂食机面板已启动")
     print(f"  在浏览器打开：{url}")
     print("  这个窗口保持打开即可；关闭窗口或按 Ctrl+C 停止。")
     print("")

@@ -6,13 +6,13 @@
   <meta name="app-token" content="__APP_TOKEN__">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f7f3ea">
-  <title>小佩喂食机 · 定时喂养助手</title>
+  <title>P*KIT D4 喂食机 · 定时喂养助手</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="小佩喂食机首页">
+    <a class="brand" href="/" aria-label="P*KIT D4 喂食机首页">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 48 48" role="img">
           <path d="M11 23c1.5-7.6 6.6-11.4 13-11.4S35.5 15.4 37 23" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
@@ -23,8 +23,8 @@
         </svg>
       </span>
       <span class="brand-text">
-        <span class="brand-kicker">PETKIT D4</span>
-        <strong>小佩喂食机</strong>
+        <span class="brand-kicker">P*KIT D4</span>
+        <strong>P*KIT 喂食机</strong>
       </span>
     </a>
     <div id="session-box" class="session-box" hidden>
@@ -40,12 +40,12 @@
       <div class="login-intro">
         <span class="pilot-pill"><span class="pulse-dot"></span> 本地运行 · 新手友好</span>
         <h1 id="login-heading">把喂食时间安排好，<br><em>剩下的交给它。</em></h1>
-        <p class="lead">连接你的小佩 D4 喂食机，用鼠标设置每一餐的时间和份数。到点自动出粮，临时想加餐，也能一键立即出粮。</p>
+        <p class="lead">连接你的 P*KIT D4 喂食机，用鼠标设置每一餐的时间和份数。到点自动出粮，临时想加餐，也能一键立即出粮。</p>
 
         <ol class="steps" aria-label="使用步骤">
           <li>
             <span class="step-number">1</span>
-            <span><strong>登录小佩账号</strong><small>和登录官方 App 一样，用同一个账号</small></span>
+            <span><strong>登录 P*KIT 账号</strong><small>和登录官方 App 一样，用同一个账号</small></span>
           </li>
           <li>
             <span class="step-number">2</span>
@@ -61,30 +61,30 @@
           <span class="privacy-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5.4c0 4.5 2.8 7.9 7 9.6 4.2-1.7 7-5.1 7-9.6V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2.1 2.1L15.3 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
-          <p><strong>账号密码只用于登录小佩官方接口。</strong>本工具不保存密码，登录状态也只留在你的电脑上，不会上传到其他地方。</p>
+          <p><strong>账号密码只用于登录 P*KIT 官方接口。</strong>本工具不保存密码，登录状态也只留在你的电脑上，不会上传到其他地方。</p>
         </div>
       </div>
 
       <div class="login-card">
         <p class="kicker">开始使用</p>
-        <h2>登录小佩账号</h2>
+        <h2>登录 P*KIT 账号</h2>
         <p class="card-desc">登录一次即可，之后会自动记住登录状态。</p>
         <div id="login-alert" class="alert error" role="alert" hidden></div>
         <form id="login-form" novalidate autocomplete="on">
           <label class="field" for="username-input">
-            <span>小佩账号</span>
+            <span>P*KIT 账号</span>
             <input id="username-input" name="username" type="text" inputmode="email" autocomplete="username" placeholder="手机号或邮箱" spellcheck="false" required>
           </label>
           <label class="field" for="password-input">
             <span>密码</span>
-            <input id="password-input" name="password" type="password" autocomplete="current-password" placeholder="输入小佩账号密码" required>
+            <input id="password-input" name="password" type="password" autocomplete="current-password" placeholder="输入 P*KIT 账号密码" required>
           </label>
           <button id="login-btn" class="btn primary wide" type="submit">
             <span class="btn-label">登录并连接喂食机</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
           </button>
         </form>
-        <p class="login-footnote">还没有账号？请先在小佩官方 App 中注册。登录过程由 HTTPS 直接连接小佩服务器。</p>
+        <p class="login-footnote">还没有账号？请先在 P*KIT 官方 App 中注册。登录过程由 HTTPS 直接连接 P*KIT 服务器。</p>
       </div>
     </section>
 
@@ -116,7 +116,7 @@
           <div id="days-grid" class="days-grid" aria-live="polite"></div>
           <div class="plan-foot">
             <span class="plan-foot-dot" aria-hidden="true"></span>
-            计划保存在小佩云端，保存后会自动重新读取确认
+            计划保存在 P*KIT 云端，保存后会自动重新读取确认
           </div>
         </article>
 
@@ -215,7 +215,7 @@
   </main>
 
   <footer class="site-footer">
-    <span>非官方开源工具，与小佩官方无关</span>
+    <span>非官方开源工具，与 P*KIT 官方无关</span>
     <span class="footer-dot" aria-hidden="true">·</span>
     <span>数据只留在本机</span>
   </footer>

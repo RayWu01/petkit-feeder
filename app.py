@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Friendly launcher for the local PetKit D4 web panel."""
+"""Friendly launcher for the local P*KIT D4 web panel."""
 
 from __future__ import annotations
 

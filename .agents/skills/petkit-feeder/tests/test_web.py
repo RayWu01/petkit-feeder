@@ -191,7 +191,7 @@ class WebUITests(unittest.TestCase):
         self.assertFalse(payload["ok"])
         self.assertTrue(payload["authRequired"])
         self.assertEqual(payload["error"], "auth_required")
-        self.assertIn("请输入小佩账号和密码", payload["message"])
+        self.assertIn("请输入 P*KIT 账号和密码", payload["message"])
         self.assertEqual(self.fake.requests, [])
 
     def test_login_overview_and_state_never_expose_password_or_token(self) -> None:

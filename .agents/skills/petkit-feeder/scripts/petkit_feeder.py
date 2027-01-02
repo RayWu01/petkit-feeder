@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Manage timed feeding plans for a PetKit D4 feeder on api.petkit.cn.
+"""Manage timed feeding plans for a P*KIT D4 feeder on api.petkit.cn.
 
 The tool only uses the Python standard library. Session state is kept in a
-0600 file; the account password is sent to PetKit for login and is never saved.
+0600 file; the account password is sent to P*KIT for login and is never saved.
 """
 
 from __future__ import annotations
@@ -139,7 +139,7 @@ class AuthRequired(PetkitError):
         script = Path(__file__).resolve()
         command = f"python3 {shlex.quote(str(script))} login"
         message = (
-            f"{reason}。请在你的终端运行 `{command}`，按提示输入小佩账号和密码；"
+            f"{reason}。请在你的终端运行 `{command}`，按提示输入 P*KIT 账号和密码；"
             "密码输入时不回显，也不会被保存。登录成功后重试刚才的操作。"
         )
         super().__init__(
@@ -156,7 +156,7 @@ class AuthFailed(PetkitError):
 
 
 class RemoteError(Exception):
-    """An error object returned by PetKit, or an auth-related HTTP status."""
+    """An error object returned by P*KIT, or an auth-related HTTP status."""
 
     def __init__(
         self,
@@ -402,7 +402,7 @@ def session_from_result(
         "createdAt": str(created_at or ""),
         "expiresIn": expires_in,
         "expiresAt": expires_at,
-        # PetKit binds a session to the X-Client that created it. An iOS
+        # P*KIT binds a session to the X-Client that created it. An iOS
         # session is rejected with code 5 if an Android fingerprint is sent.
         "xclient": str(session.get("xclient") or default_xclient or CLIENT_HEADER),
     }
@@ -479,7 +479,7 @@ class PetkitClient:
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             reason = getattr(exc, "reason", exc)
             raise NetworkError(
-                f"无法连接小佩服务器：{reason}。请检查网络后重试；"
+                f"无法连接 P*KIT 服务器：{reason}。请检查网络后重试；"
                 "如果是立即出粮失败，请先查看计划/状态，不要盲目重复发送。"
             ) from exc
 
@@ -540,7 +540,7 @@ class PetkitClient:
         if not isinstance(payload, dict) or "result" not in payload:
             raise PetkitError(
                 "invalid_response",
-                "小佩服务器返回了无法识别的响应（缺少 result）。",
+                "P*KIT 服务器返回了无法识别的响应（缺少 result）。",
             )
         return payload["result"]
 
@@ -1049,7 +1049,7 @@ def paused_note(days: dict[int, dict[str, Any]]) -> str:
     labels = "、".join(WEEKDAY_LABELS[weekday] for weekday in paused)
     return (
         f"\n注意：{labels}的定时计划处于暂停状态（suspended=1），"
-        "本次保存不会自动恢复；如需恢复正常出粮，请先在小佩 App 中恢复计划。"
+        "本次保存不会自动恢复；如需恢复正常出粮，请先在 P*KIT App 中恢复计划。"
     )
 
 
@@ -1203,7 +1203,7 @@ def command_login(args: argparse.Namespace) -> dict[str, Any]:
                 "login 需要交互式终端来输入账号。请在终端直接运行 login 命令，"
                 "或仅对受控自动化使用 --username 与 --password-stdin。"
             )
-        username = input("小佩账号（手机号/邮箱）：").strip()
+        username = input("P*KIT 账号（手机号/邮箱）：").strip()
     if not username:
         raise UsageError("账号不能为空。")
 
@@ -1216,7 +1216,7 @@ def command_login(args: argparse.Namespace) -> dict[str, Any]:
             )
         import getpass
 
-        password = getpass.getpass("小佩密码（输入时不回显）：")
+        password = getpass.getpass("P*KIT 密码（输入时不回显）：")
     if not password:
         raise UsageError("密码不能为空。")
 
@@ -1551,16 +1551,16 @@ def command_feed_now(args: argparse.Namespace) -> dict[str, Any]:
 def build_parser() -> JsonArgumentParser:
     parser = JsonArgumentParser(
         prog="petkit_feeder.py",
-        description="小佩 D4 喂食机定时出粮工具（计划、份数、立即出粮、登录过期提示）",
+        description="P*KIT D4 喂食机定时出粮工具（计划、份数、立即出粮、登录过期提示）",
     )
     subparsers = parser.add_subparsers(
         dest="command", required=True, parser_class=JsonArgumentParser
     )
 
     login = subparsers.add_parser(
-        "login", help="登录小佩账号（建议在交互式终端中运行，密码不回显）"
+        "login", help="登录 P*KIT 账号（建议在交互式终端中运行，密码不回显）"
     )
-    login.add_argument("--username", help="小佩账号；省略时在终端提示输入")
+    login.add_argument("--username", help="P*KIT 账号；省略时在终端提示输入")
     login.add_argument(
         "--password-stdin",
         action="store_true",

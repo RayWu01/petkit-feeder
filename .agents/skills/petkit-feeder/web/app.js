@@ -269,7 +269,7 @@
       setAlert(
         "paused-alert",
         plan.pausedNote ||
-          "部分日期处于暂停状态，保存修改不会自动恢复。请先在小佩 App 中恢复计划。",
+          "部分日期处于暂停状态，保存修改不会自动恢复。请先在 P*KIT App 中恢复计划。",
         "warning"
       );
     } else {
@@ -604,7 +604,7 @@
         );
       } else {
         setGlobalAlert(
-          data.message || "这个账号下没有找到 D4 喂食机，请先在小佩 App 里添加设备。",
+          data.message || "这个账号下没有找到 D4 喂食机，请先在 P*KIT App 里添加设备。",
           "error"
         );
       }
@@ -668,12 +668,12 @@
     const username = $("username-input").value.trim();
     const password = $("password-input").value;
     if (!username) {
-      setLoginAlert("请先输入小佩账号（手机号或邮箱）。");
+      setLoginAlert("请先输入 P*KIT 账号（手机号或邮箱）。");
       $("username-input").focus();
       return;
     }
     if (!password) {
-      setLoginAlert("请输入小佩账号密码。");
+      setLoginAlert("请输入 P*KIT 账号密码。");
       $("password-input").focus();
       return;
     }
